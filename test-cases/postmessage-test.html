@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XSS.PROBE — postMessage DOM XSS Test Cases</title>
+    <style>
+      body {
+        font-family: ui-monospace, monospace;
+        background: #0a0a0c;
+        color: #f4f4f6;
+        padding: 24px;
+        line-height: 1.5;
+      }
+      section {
+        border: 1px solid #262630;
+        background: #121216;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #facc15;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>XSS.PROBE — postMessage DOM XSS Positive &amp; Negative Cases</h1>
+
+    <section>
+      <h2>Positive 1: PortSwigger DOM XSS Using Web Messages Lab</h2>
+      <div id="ads"></div>
+      <script>
+        window.addEventListener('message', function (e) {
+          document.getElementById('ads').innerHTML = e.data;
+        });
+      </script>
+    </section>
+
+    <section>
+      <h2>Positive 2: Indirect Flow + Weak Origin Check (indexOf)</h2>
+      <div id="banner"></div>
+      <script>
+        window.addEventListener('message', (event) => {
+          if (event.origin.indexOf('trusted-example.com') === -1) return;
+          const payload = event.data;
+          document.getElementById('banner').insertAdjacentHTML('beforeend', payload);
+        });
+      </script>
+    </section>
+
+    <section>
+      <h2>Positive 3: window.onmessage with document.write</h2>
+      <script>
+        window.onmessage = function (msg) {
+          document.write(msg.data);
+        };
+      </script>
+    </section>
+
+    <section>
+      <h2>Negative / Low-Risk 1: Strict Origin Allowlist + innerHTML</h2>
+      <div id="strict-box"></div>
+      <script>
+        const ALLOWED_ORIGINS = ['https://app.example.com'];
+        window.addEventListener('message', function (event) {
+          if (!ALLOWED_ORIGINS.includes(event.origin)) return;
+          document.getElementById('strict-box').innerHTML = event.data;
+        });
+      </script>
+    </section>
+
+    <section>
+      <h2>Negative 2: Safe Sink (textContent) — Should NOT Flag</h2>
+      <div id="safe-box"></div>
+      <script>
+        window.addEventListener('message', function (e) {
+          document.getElementById('safe-box').textContent = e.data;
+        });
+      </script>
+    </section>
+
+    <section>
+      <h2>Negative 3: Unrelated innerHTML Without Message Listener — Should NOT Flag</h2>
+      <div id="static-box"></div>
+      <script>
+        function renderStaticBanner() {
+          document.getElementById('static-box').innerHTML = '<span>Welcome</span>';
+        }
+        renderStaticBanner();
+      </script>
+    </section>
+  </body>
+</html>

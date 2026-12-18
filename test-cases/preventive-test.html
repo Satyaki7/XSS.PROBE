@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XSS.PROBE — Preventive DOM Protection Test Cases</title>
+    <style>
+      body {
+        font-family: ui-monospace, monospace;
+        background: #0a0a0c;
+        color: #f4f4f6;
+        padding: 24px;
+        line-height: 1.5;
+      }
+      section {
+        border: 1px solid #262630;
+        background: #121216;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #facc15;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      button {
+        background: #facc15;
+        color: #0a0a0c;
+        border: 0;
+        padding: 8px 12px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>XSS.PROBE — Preventive DOM Protection Test Cases</h1>
+
+    <section>
+      <h2>1. Early document.write() at Load</h2>
+      <script>
+        // Safe document.write should succeed
+        document.write('<p id="safe-doc-write">Safe document.write() rendered.</p>');
+        // Dangerous document.write should be BLOCKED before execution
+        document.write('<img src="x" onerror="window.__xssExecuted = true">');
+      </script>
+    </section>
+
+    <section>
+      <h2>2. Dynamic Sink Tests (Safe vs Dangerous)</h2>
+      <button id="btn-safe" type="button">Run Safe innerHTML</button>
+      <button id="btn-danger-inner" type="button">Test Dangerous innerHTML</button>
+      <button id="btn-danger-adj" type="button">Test Dangerous insertAdjacentHTML</button>
+      <button id="btn-danger-outer" type="button">Test Dangerous outerHTML</button>
+      <div id="target-box" style="margin-top: 12px; border: 1px dashed #262630; padding: 10px;">
+        Initial target content
+      </div>
+      <div id="outer-wrapper"><span id="outer-target">Replaceable span</span></div>
+    </section>
+
+    <script>
+      document.getElementById('btn-safe').addEventListener('click', function () {
+        document.getElementById('target-box').innerHTML =
+          '<strong>Safe HTML</strong> rendered via innerHTML.';
+      });
+
+      document.getElementById('btn-danger-inner').addEventListener('click', function () {
+        document.getElementById('target-box').innerHTML =
+          '<img src="invalid" onerror="console.log(\'should-be-blocked\')">';
+      });
+
+      document.getElementById('btn-danger-adj').addEventListener('click', function () {
+        document
+          .getElementById('target-box')
+          .insertAdjacentHTML('beforeend', '<a href="javascript:alert(1)">Blocked link</a>');
+      });
+
+      document.getElementById('btn-danger-outer').addEventListener('click', function () {
+        var el = document.getElementById('outer-target');
+        if (el) {
+          el.outerHTML = '<svg><animate onbegin="alert(1)" attributeName="x" dur="1s"></animate></svg>';
+        }
+      });
+    </script>
+  </body>
+</html>

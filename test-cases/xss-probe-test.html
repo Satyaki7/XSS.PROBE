@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XSS.PROBE — Harmless Local Test Cases</title>
+  <style>
+    body {
+      font-family: ui-monospace, monospace;
+      background: #0a0a0c;
+      color: #f4f4f6;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    section {
+      border: 1px solid #262630;
+      background: #121216;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #facc15;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    button {
+      background: #facc15;
+      color: #0a0a0c;
+      border: 0;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>XSS.PROBE — Local Detection Test Cases</h1>
+
+  <section>
+    <h2>1. Benign Controls (Should be LOW / NEEDS ATTENTION or Ignored)</h2>
+    <a href="https://example.com">Normal HTTPS link</a>
+    <button type="button" onclick="alert('hacked !!')">
+      Normal Button
+    </button>
+  </section>
+
+  <section>
+    <h2>2. Inline Event Handlers &amp; Unusual Tags</h2>
+    <img src="valid-placeholder.png" onerror="console.log('heuristic-test-onerror')" alt="test" />
+    <xss autofocus tabindex="1" onfocus="console.log('heuristic-test-onfocus')"></xss>
+  </section>
+
+  <section>
+    <h2>3. Dangerous URL Schemes (Normalized)</h2>
+    <a href="  JaVaScRiPt:console.log('uri-test')">Obfuscated javascript: link</a>
+    <a href="javascript:void(0)">Legacy void(0) stub</a>
+  </section>
+
+  <section>
+    <h2>4. SVG &amp; Embedded HTML Patterns</h2>
+    <svg width="20" height="20">
+      <animate onbegin="console.log('svg-animate-test')" attributeName="x" dur="1s"></animate>
+    </svg>
+    <iframe sandbox="allow-scripts allow-same-origin" title="weak-sandbox"></iframe>
+    <iframe srcdoc="<p>Static srcdoc</p>" title="srcdoc-test"></iframe>
+  </section>
+
+  <section>
+    <h2>5. Dynamic DOM Mutation Test</h2>
+    <button id="inject-btn" type="button">Inject Dynamic Test Element</button>
+    <div id="mutation-target"></div>
+  </section>
+
+  <script>
+    document.getElementById('inject-btn').addEventListener('click', function () {
+      const el = document.createElement('div');
+      el.setAttribute('onmouseover', "console.log('dynamic-mutation-test')");
+      el.textContent = 'Dynamically injected element with inline handler';
+      document.getElementById('mutation-target').appendChild(el);
+    });
+  </script>
+</body>
+
+</html>

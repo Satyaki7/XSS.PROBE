@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+    --bg-base: #0a0a0c;
+    --bg-surface: #121216;
+    --bg-elevated: #191920;
+    --border-subtle: #262630;
+    --accent-yellow: #facc15;
+    --accent-yellow-hover: #fde047;
+    --text-primary: #f4f4f6;
+    --text-muted: #8a8a9e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-width: 380px;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Edgy chamfered frame & button geometry */
+.edgy-frame {
+    clip-path: polygon(0 0,
+            calc(100% - 12px) 0,
+            100% 12px,
+            100% 100%,
+            12px 100%,
+            0 calc(100% - 12px));
+}
+
+.btn-edgy {
+    position: relative;
+    clip-path: polygon(0 0,
+            calc(100% - 12px) 0,
+            100% 12px,
+            100% 100%,
+            12px 100%,
+            0 calc(100% - 12px));
+    transition:
+        background-color 140ms ease,
+        transform 100ms ease,
+        opacity 140ms ease;
+}
+
+.btn-edgy:hover:not(:disabled) {
+    background-color: var(--accent-yellow-hover);
+}
+
+.btn-edgy:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-edgy:disabled {
+    opacity: 0.78;
+    cursor: wait;
+}
+
+.badge-edgy {
+    clip-path: polygon(0 0,
+            calc(100% - 6px) 0,
+            100% 6px,
+            100% 100%,
+            6px 100%,
+            0 calc(100% - 6px));
+}
+
+@keyframes scan-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+.scan-bar-indicator {
+    animation: scan-sweep 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+:root {
+    --bg-base: #0a0a0c;
+    --bg-surface: #121216;
+    --bg-elevated: #191920;
+    --border-subtle: #262630;
+    --accent-yellow: #facc15;
+    --accent-yellow-hover: #fde047;
+    --text-primary: #f4f4f6;
+    --text-muted: #8a8a9e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-width: 380px;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Edgy chamfered frame & button geometry */
+.edgy-frame {
+    clip-path: polygon(0 0,
+            calc(100% - 12px) 0,
+            100% 12px,
+            100% 100%,
+            12px 100%,
+            0 calc(100% - 12px));
+}
+
+.btn-edgy {
+    position: relative;
+    clip-path: polygon(0 0,
+            calc(100% - 12px) 0,
+            100% 12px,
+            100% 100%,
+            12px 100%,
+            0 calc(100% - 12px));
+    transition:
+        background-color 140ms ease,
+        transform 100ms ease,
+        opacity 140ms ease;
+}
+
+.btn-edgy:hover:not(:disabled) {
+    background-color: var(--accent-yellow-hover);
+}
+
+.btn-edgy:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-edgy:disabled {
+    opacity: 0.78;
+    cursor: wait;
+}
+
+.badge-edgy {
+    clip-path: polygon(0 0,
+            calc(100% - 6px) 0,
+            100% 6px,
+            100% 100%,
+            6px 100%,
+            0 calc(100% - 6px));
+}
+
+@keyframes scan-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+.scan-bar-indicator {
+    animation: scan-sweep 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
