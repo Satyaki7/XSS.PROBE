@@ -161,7 +161,7 @@ XSS.PROBE follows a modular browser-extension architecture.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/XSS.PROBE.git
+git clone https://github.com/Satyaki7/XSS.PROBE
 ```
 
 ```bash
